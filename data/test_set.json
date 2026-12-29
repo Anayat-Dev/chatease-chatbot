@@ -1,0 +1,505 @@
+{
+ "note": "Final test set, written and frozen before the v2 engine was built. Used once for the reported numbers; never used for tuning.",
+ "queries": [
+  {
+   "q": "my stuff hasn't shown up yet, where has it got to",
+   "expect": "FAQ001",
+   "type": "natural"
+  },
+  {
+   "q": "any way to follow the progress of my parcel",
+   "expect": "FAQ001",
+   "type": "natural"
+  },
+  {
+   "q": "I changed my mind, please stop the purchase",
+   "expect": "FAQ002",
+   "type": "natural"
+  },
+  {
+   "q": "ordered by mistake, need to call it off",
+   "expect": "FAQ002",
+   "type": "natural"
+  },
+  {
+   "q": "I moved house, the order must go to a new place",
+   "expect": "FAQ003",
+   "type": "natural"
+  },
+  {
+   "q": "can you send it to my office instead of home, already ordered",
+   "expect": "FAQ003",
+   "type": "natural"
+  },
+  {
+   "q": "paid but never got a mail saying the order went through",
+   "expect": "FAQ004",
+   "type": "natural"
+  },
+  {
+   "q": "it has said processing for four days now",
+   "expect": "FAQ005",
+   "type": "natural"
+  },
+  {
+   "q": "what day should I expect my items",
+   "expect": "FAQ006",
+   "type": "natural"
+  },
+  {
+   "q": "how many days until the courier brings it",
+   "expect": "FAQ006",
+   "type": "natural"
+  },
+  {
+   "q": "how much extra is it to have it posted to my house",
+   "expect": "FAQ007",
+   "type": "natural"
+  },
+  {
+   "q": "is postage free above some amount",
+   "expect": "FAQ007",
+   "type": "natural"
+  },
+  {
+   "q": "I live in Canada, will you ship there",
+   "expect": "FAQ008",
+   "type": "natural"
+  },
+  {
+   "q": "I need this by tomorrow, is that possible",
+   "expect": "FAQ009",
+   "type": "natural"
+  },
+  {
+   "q": "courier marked it as delivered yet I got nothing",
+   "expect": "FAQ010",
+   "type": "natural"
+  },
+  {
+   "q": "up to when can I bring an item back",
+   "expect": "FAQ011",
+   "type": "natural"
+  },
+  {
+   "q": "is it okay to return something I already opened",
+   "expect": "FAQ011",
+   "type": "natural"
+  },
+  {
+   "q": "what are the steps for giving a product back",
+   "expect": "FAQ012",
+   "type": "natural"
+  },
+  {
+   "q": "still waiting for my money after returning the shoes",
+   "expect": "FAQ013",
+   "type": "natural"
+  },
+  {
+   "q": "when does the refunded amount hit my card",
+   "expect": "FAQ013",
+   "type": "natural"
+  },
+  {
+   "q": "these trousers are too tight, I want a bigger pair",
+   "expect": "FAQ014",
+   "type": "natural"
+  },
+  {
+   "q": "you sent me the wrong product",
+   "expect": "FAQ015",
+   "type": "natural"
+  },
+  {
+   "q": "the glass was smashed when I opened the parcel",
+   "expect": "FAQ015",
+   "type": "natural"
+  },
+  {
+   "q": "do you take mastercard",
+   "expect": "FAQ016",
+   "type": "natural"
+  },
+  {
+   "q": "which ways of paying are supported",
+   "expect": "FAQ016",
+   "type": "natural"
+  },
+  {
+   "q": "will hackers get my card info if I buy from you",
+   "expect": "FAQ017",
+   "type": "natural"
+  },
+  {
+   "q": "checkout says my card was not accepted",
+   "expect": "FAQ018",
+   "type": "natural"
+  },
+  {
+   "q": "can I give the money to the rider when it comes",
+   "expect": "FAQ019",
+   "type": "natural"
+  },
+  {
+   "q": "where does the coupon go",
+   "expect": "FAQ020",
+   "type": "natural"
+  },
+  {
+   "q": "my voucher is not being accepted",
+   "expect": "FAQ020",
+   "type": "natural"
+  },
+  {
+   "q": "how can a new customer join the site",
+   "expect": "FAQ021",
+   "type": "natural"
+  },
+  {
+   "q": "locked out, don't remember my login details",
+   "expect": "FAQ022",
+   "type": "natural"
+  },
+  {
+   "q": "I have a new email, how do I put it on my account",
+   "expect": "FAQ023",
+   "type": "natural"
+  },
+  {
+   "q": "get rid of my profile completely",
+   "expect": "FAQ024",
+   "type": "natural"
+  },
+  {
+   "q": "your newsletters are annoying, take me off the list",
+   "expect": "FAQ025",
+   "type": "natural"
+  },
+  {
+   "q": "are these shoes fake",
+   "expect": "FAQ026",
+   "type": "natural"
+  },
+  {
+   "q": "is there any guarantee on the speaker",
+   "expect": "FAQ027",
+   "type": "natural"
+  },
+  {
+   "q": "the lamp quit working after two months, will you repair it",
+   "expect": "FAQ028",
+   "type": "natural"
+  },
+  {
+   "q": "will the blue backpack be back soon, it is sold out",
+   "expect": "FAQ029",
+   "type": "natural"
+  },
+  {
+   "q": "not sure if I am a medium or a large",
+   "expect": "FAQ030",
+   "type": "natural"
+  },
+  {
+   "q": "what number do I ring for help",
+   "expect": "FAQ031",
+   "type": "natural"
+  },
+  {
+   "q": "are you guys working on Sunday",
+   "expect": "FAQ032",
+   "type": "natural"
+  },
+  {
+   "q": "let me talk with somebody real",
+   "expect": "FAQ033",
+   "type": "natural"
+  },
+  {
+   "q": "is there a branch near me I can walk into",
+   "expect": "FAQ034",
+   "type": "natural"
+  },
+  {
+   "q": "I am not happy with how I was treated, how do I complain",
+   "expect": "FAQ035",
+   "type": "natural"
+  },
+  {
+   "q": "show me what I purchased last year",
+   "expect": "FAQ036",
+   "type": "natural"
+  },
+  {
+   "q": "I forgot one thing, can you put it in the same order",
+   "expect": "FAQ037",
+   "type": "natural"
+  },
+  {
+   "q": "need a bill for tax purposes",
+   "expect": "FAQ038",
+   "type": "natural"
+  },
+  {
+   "q": "what do you do when a product I paid for is no longer available",
+   "expect": "FAQ039",
+   "type": "natural"
+  },
+  {
+   "q": "is it DHL or somebody else who delivers",
+   "expect": "FAQ040",
+   "type": "natural"
+  },
+  {
+   "q": "can the driver come after 6 pm only",
+   "expect": "FAQ041",
+   "type": "natural"
+  },
+  {
+   "q": "nobody will be in the house on delivery day",
+   "expect": "FAQ042",
+   "type": "natural"
+  },
+  {
+   "q": "can you mail it to my po box",
+   "expect": "FAQ043",
+   "type": "natural"
+  },
+  {
+   "q": "does sending a product back cost me anything",
+   "expect": "FAQ044",
+   "type": "natural"
+  },
+  {
+   "q": "got this as a birthday present, can I return it",
+   "expect": "FAQ045",
+   "type": "natural"
+  },
+  {
+   "q": "do I get the delivery charge back as well when I return",
+   "expect": "FAQ046",
+   "type": "natural"
+  },
+  {
+   "q": "rather than cash I would like a balance in your store",
+   "expect": "FAQ047",
+   "type": "natural"
+  },
+  {
+   "q": "is GST added on top at the end",
+   "expect": "FAQ048",
+   "type": "natural"
+  },
+  {
+   "q": "the money was taken from my card two times",
+   "expect": "FAQ049",
+   "type": "natural"
+  },
+  {
+   "q": "can I split the cost over a few months",
+   "expect": "FAQ050",
+   "type": "natural"
+  },
+  {
+   "q": "how do I spend my gift card",
+   "expect": "FAQ051",
+   "type": "natural"
+  },
+  {
+   "q": "can I buy without registering",
+   "expect": "FAQ052",
+   "type": "natural"
+  },
+  {
+   "q": "how do I stop others getting into my account",
+   "expect": "FAQ053",
+   "type": "natural"
+  },
+  {
+   "q": "asked for a new password but the mail never came",
+   "expect": "FAQ054",
+   "type": "natural"
+  },
+  {
+   "q": "it's for a birthday, can you put it in nice paper",
+   "expect": "FAQ055",
+   "type": "natural"
+  },
+  {
+   "q": "price for 100 pieces for our company",
+   "expect": "FAQ056",
+   "type": "natural"
+  },
+  {
+   "q": "how should I wash the t-shirt",
+   "expect": "FAQ057",
+   "type": "natural"
+  },
+  {
+   "q": "is there something for iphone I can download",
+   "expect": "FAQ058",
+   "type": "natural"
+  },
+  {
+   "q": "do you speak Urdu",
+   "expect": "FAQ059",
+   "type": "natural"
+  },
+  {
+   "q": "the page crashes whenever I press pay",
+   "expect": "FAQ060",
+   "type": "natural"
+  },
+  {
+   "q": "trak my pakage",
+   "expect": "FAQ001",
+   "type": "typo"
+  },
+  {
+   "q": "how long dose delivry take",
+   "expect": "FAQ006",
+   "type": "typo"
+  },
+  {
+   "q": "retrun polcy",
+   "expect": "FAQ011",
+   "type": "typo"
+  },
+  {
+   "q": "were is my refnud",
+   "expect": "FAQ013",
+   "type": "typo"
+  },
+  {
+   "q": "paymnt methds",
+   "expect": "FAQ016",
+   "type": "typo"
+  },
+  {
+   "q": "forgt my pasword",
+   "expect": "FAQ022",
+   "type": "typo"
+  },
+  {
+   "q": "exprss delivry availble?",
+   "expect": "FAQ009",
+   "type": "typo"
+  },
+  {
+   "q": "how to aply promo cod",
+   "expect": "FAQ020",
+   "type": "typo"
+  },
+  {
+   "q": "tlk to a humen",
+   "expect": "FAQ033",
+   "type": "typo"
+  },
+  {
+   "q": "warrnty on electronis",
+   "expect": "FAQ027",
+   "type": "typo"
+  },
+  {
+   "q": "who wrote harry potter",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "what is 25 times 14",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "can you book me a flight to Lahore",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "how do I lose weight fast",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "tell me about black holes",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "play some music",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "what is the best phone in 2026",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "how do I cook biryani",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "who is the prime minister of Pakistan",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "is it going to rain tomorrow",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "give me football scores",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "what is machine learning",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "how do I learn to drive",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "write an essay about climate change",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "where is the nearest hospital",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "how do I tie a tie",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "are you hiring right now",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "what is your name",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "do you sell cars",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  },
+  {
+   "q": "I am bored",
+   "expect": "OUT_OF_SCOPE",
+   "type": "out-of-scope"
+  }
+ ]
+}

@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS orders (
 
 # Orders placed in the shop move through these stages by themselves as time passes.
 STAGES = ["processing", "packed", "shipped", "out_for_delivery", "delivered"]
-STAGE_NOTES = {"packed": "Packed at our warehouse", "shipped": "Handed to ShopEase Express",
+STAGE_NOTES = {"packed": "Packed at our warehouse", "shipped": "Handed to ChatEase Express",
                "out_for_delivery": "Out for delivery", "delivered": "Delivered"}
 
 
@@ -213,8 +213,8 @@ class SqlOrderStore(OrderStore):
             order["events"].append({"ts": _iso(when), "status": stage,
                                     "note": STAGE_NOTES[stage]})
             if stage == "shipped":
-                order["carrier"] = "ShopEase Express"
-                order["tracking_number"] = "SEX" + str(
+                order["carrier"] = "ChatEase Express"
+                order["tracking_number"] = "CEX" + str(
                     int(hashlib.sha1(order["id"].encode()).hexdigest(), 16) % 10**8).zfill(8)
                 order["eta"] = (when + timedelta(days=3)).date().isoformat()
             if stage == "out_for_delivery":
@@ -346,11 +346,11 @@ def _sample_orders():
                      "total": total(items), "items": items, "events": events})
 
     add("SE-123456", "Demo Customer", "demo@example.com", "shipped", ago(days=2), "Islamabad",
-        "ShopEase Express", "SEX90017234", 2,
+        "ChatEase Express", "CEX90017234", 2,
         [item("Wireless Earbuds", 1, 49.99), item("Phone Case", 2, 9.50)],
         [ev("processing", "Order placed", days=2),
          ev("packed", "Packed at our warehouse", days=1, hours=18),
-         ev("shipped", "Handed to ShopEase Express", days=1, hours=2)])
+         ev("shipped", "Handed to ChatEase Express", days=1, hours=2)])
     add("SE-100101", "Ayesha Khan", "ayesha.khan@example.com", "processing", ago(minutes=20),
         "Lahore", None, None, 4,
         [item("Cotton T-Shirt (M)", 2, 14.00)],
@@ -365,10 +365,10 @@ def _sample_orders():
         [ev("processing", "Order placed", days=4), ev("packed", "Packed", days=3, hours=20),
          ev("shipped", "Handed to SwiftCourier", days=3), ev("out_for_delivery", "Out for delivery", hours=3)])
     add("SE-100104", "Hamza Ali", "hamza.ali@example.com", "delivered", ago(days=7),
-        "Peshawar", "ShopEase Express", "SEX90011876", None,
+        "Peshawar", "ChatEase Express", "CEX90011876", None,
         [item("Water Bottle", 1, 12.50), item("Notebook Pack", 3, 4.20)],
         [ev("processing", "Order placed", days=7), ev("packed", "Packed", days=6, hours=20),
-         ev("shipped", "Handed to ShopEase Express", days=6), ev("delivered", "Delivered", days=2)])
+         ev("shipped", "Handed to ChatEase Express", days=6), ev("delivered", "Delivered", days=2)])
     add("SE-100105", "Fatima Noor", "fatima.noor@example.com", "cancelled", ago(days=3),
         "Multan", None, None, None,
         [item("Desk Lamp", 1, 24.00)],

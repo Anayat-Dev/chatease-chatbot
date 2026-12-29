@@ -71,7 +71,7 @@ for oid, mail, status in [("SE-100101", "ayesha.khan@example.com", "processing")
     check(f"{oid} is {status}", r["order"]["status"] == status)
 r = ask("track SE-123456 demo@example.com")
 check("shipped reply shows carrier and tracking number",
-      "ShopEase Express" in r["reply"] and "SEX90017234" in r["reply"])
+      "ChatEase Express" in r["reply"] and "CEX90017234" in r["reply"])
 
 print("cancellation")
 r = ask("cancel order SE-100101 ayesha.khan@example.com")

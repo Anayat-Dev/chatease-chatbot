@@ -1,8 +1,13 @@
 """
 evaluate.py
-Measured evaluation of the ShopEase FAQ engine on data/eval_set.json.
+Measured evaluation of the ChatEase answer engine.
 Run from the project root:  python evaluate.py
 Every number printed is computed from the engine's real output.
+
+Two separate query sets
+  data/eval_set.json : development set. Used to design the engine and choose thresholds.
+  data/test_set.json : final test set. Written and frozen before engine v2 was built and
+                       never used for tuning, so its numbers are the ones to report.
 
 Definitions
   correct answer : status == 'answer' AND the matched FAQ is the expected one
@@ -14,21 +19,24 @@ Definitions
   helpful        : correct answer, or 'Did you mean' list containing the right FAQ
   oos rejected   : out-of-scope queries that got the fallback reply
 """
-import functools
 import json
 import statistics
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
+from nlp.baseline import BaselineEngine
 from nlp.engine import FAQEngine, HIGH_THRESHOLD, LOW_THRESHOLD, MIN_MARGIN
 from nlp.preprocessing import clean_text
 
-EVAL_PATH = Path(__file__).parent / "data" / "eval_set.json"
+DATA = Path(__file__).parent / "data"
+DEV_PATH = DATA / "eval_set.json"
+TEST_PATH = DATA / "test_set.json"
 OOS = "OUT_OF_SCOPE"
-TYPE_ORDER = ["exact", "paraphrase", "typo", "short", "long", "out-of-scope"]
+TYPE_ORDER = ["exact", "paraphrase", "typo", "short", "long", "natural", "out-of-scope"]
 
 
 def pct(x):
@@ -39,8 +47,8 @@ def ratio(n, d):
     return n / d if d else 0.0
 
 
-def load_items():
-    with open(EVAL_PATH, encoding="utf-8") as f:
+def load_items(path):
+    with open(path, encoding="utf-8") as f:
         return json.load(f)["queries"]
 
 
@@ -161,84 +169,74 @@ def edge_cases(engine):
 
 
 # ------------------------------------------------------------ experiments
-def compare_preprocessing(items):
-    print("\n== Lemmatization vs stemming (default thresholds, all queries) ==")
-    print(f"  {'mode':8}{'top-1':>8}{'top-3':>8}{'precision':>11}{'recall':>9}{'F1':>8}{'oos rej.':>10}")
-    for mode in ("lemma", "stem"):
-        m = metrics(run(FAQEngine(mode=mode), items))
-        print(f"  {mode:8}{pct(m['hit1']):>8}{pct(m['hit3']):>8}{pct(m['precision']):>11}"
-              f"{pct(m['recall']):>9}{pct(m['f1']):>8}{pct(m['oos_reject']):>10}")
+def print_table(title, engines, items):
+    print(f"\n{title}")
+    print(f"  {'':34}{'top-1':>7}{'top-3':>7}{'prec.':>7}{'recall':>7}{'F1':>7}{'helpful':>8}{'oos rej.':>9}{'wrong':>6}")
+    for label, engine in engines:
+        m = metrics(run(engine, items))
+        print(f"  {label:34}{pct(m['hit1']):>7}{pct(m['hit3']):>7}{pct(m['precision']):>7}"
+              f"{pct(m['recall']):>7}{pct(m['f1']):>7}{pct(m['helpful']):>8}"
+              f"{pct(m['oos_reject']):>9}{m['wrong_answers']:>6}")
 
 
 def tune(items):
-    print("\n== Threshold tuning (dev = even-numbered queries, test = odd-numbered) ==")
+    """Threshold grid on the DEVELOPMENT set only."""
     engine = FAQEngine()
-    # Scores don't depend on thresholds, so cache them to make the sweep fast.
-    engine._faq_scores = functools.lru_cache(maxsize=None)(engine._faq_scores)
-    dev, test = items[::2], items[1::2]
-
-    def evaluate(subset, high, low, margin):
-        engine.high, engine.low, engine.margin = high, low, margin
-        return metrics(run(engine, subset))
-
-    # Step 1: HIGH and MARGIN by answer F1 (ties: more out-of-scope rejected).
+    cache = {it["q"]: engine._faq_scores(it["q"]) for it in items}
+    engine._faq_scores = lambda q, context_id=None: cache[q]
     grid = []
-    for high in [round(0.40 + 0.05 * i, 2) for i in range(8)]:
-        for margin in [0.0, 0.03, 0.05, 0.08, 0.10]:
-            m = evaluate(dev, high, LOW_THRESHOLD, margin)
-            grid.append((m, high, margin))
-    grid.sort(key=lambda g: (-g[0]["f1"], -g[0]["oos_reject"],
-                             abs(g[1] - HIGH_THRESHOLD), abs(g[2] - MIN_MARGIN)))
-    print("  Step 1, best (HIGH, MARGIN) on dev by F1:")
-    for m, high, margin in grid[:5]:
+    for high in [round(0.20 + 0.02 * i, 2) for i in range(16)]:
+        for margin in [0.0, 0.02, 0.05, 0.08, 0.10]:
+            engine.high, engine.low, engine.margin = high, LOW_THRESHOLD, margin
+            grid.append((metrics(run(engine, items)), high, margin))
+    print("\n== Threshold grid on the development set (precision must be at least 88%) ==")
+    ok = [g for g in grid if g[0]["precision"] >= 0.88]
+    for m, high, margin in sorted(ok, key=lambda g: -g[0]["f1"])[:6]:
         print(f"    high={high:.2f} margin={margin:.2f}  F1={pct(m['f1'])} "
-              f"precision={pct(m['precision'])} recall={pct(m['recall'])} oos rej.={pct(m['oos_reject'])}")
-    best_high, best_margin = grid[0][1], grid[0][2]
-
-    # Step 2: LOW by balance of 'helpful' (in-scope) and out-of-scope rejection.
-    lows = []
-    for low in [0.15, 0.20, 0.25, 0.30, 0.35, 0.40]:
-        if low < best_high:
-            m = evaluate(dev, best_high, low, best_margin)
-            lows.append(((m["helpful"] + m["oos_reject"]) / 2, low, m))
-    lows.sort(key=lambda g: (-g[0], abs(g[1] - LOW_THRESHOLD)))
-    print("  Step 2, LOW on dev (balance = mean of helpful and oos rejected):")
-    for score, low, m in sorted(lows, key=lambda g: g[1]):
-        print(f"    low={low:.2f}  balance={pct(score)} helpful={pct(m['helpful'])} oos rej.={pct(m['oos_reject'])}")
-    best_low = lows[0][1]
-
-    d = evaluate(test, HIGH_THRESHOLD, LOW_THRESHOLD, MIN_MARGIN)
-    t = evaluate(test, best_high, best_low, best_margin)
-    print("\n  Held-out TEST half:")
-    print(f"    {'':22}{'F1':>8}{'precision':>11}{'recall':>9}{'helpful':>9}{'oos rej.':>10}")
-    for label, m in ((f"current {HIGH_THRESHOLD}/{LOW_THRESHOLD}/{MIN_MARGIN}", d),
-                     (f"tuned {best_high}/{best_low}/{best_margin}", t)):
-        print(f"    {label:22}{pct(m['f1']):>8}{pct(m['precision']):>11}{pct(m['recall']):>9}"
-              f"{pct(m['helpful']):>9}{pct(m['oos_reject']):>10}")
-    print("\n  Each half has only about 56 queries, so differences of a few points are noise.")
-    print("  Adopt the tuned values only if the TEST half is clearly better.")
+              f"precision={pct(m['precision'])} recall={pct(m['recall'])}")
+    print("  LOW threshold (at the chosen HIGH and MARGIN):")
+    engine.high, engine.margin = HIGH_THRESHOLD, MIN_MARGIN
+    for low in (0.13, 0.15, 0.17, 0.19, 0.21, 0.23):
+        engine.low = low
+        m = metrics(run(engine, items))
+        print(f"    low={low:.2f}  helpful={pct(m['helpful'])}  out-of-scope rejected={pct(m['oos_reject'])}")
 
 
-def main():
-    items = load_items()
-    engine = FAQEngine()
-    print(f"Loaded {len(engine.faqs)} FAQs, {len(engine.owner)} phrasings")
+def report(title, engine, items):
+    print(f"\n== {title} ==")
     check_eval_set(engine, items)
-
-    engine.match("warm up")                      # first call loads NLTK data; don't time it
     rows = run(engine, items)
-
-    print("\n== Overall (default thresholds: "
-          f"high={HIGH_THRESHOLD}, low={LOW_THRESHOLD}, margin={MIN_MARGIN}) ==")
-    print_summary("All queries", metrics(rows))
+    print_summary("Current engine", metrics(rows))
     print_timing(rows)
     print("\nBy query type:")
     print_by_type(rows)
     print_failures(rows)
 
+
+def main():
+    dev, test = load_items(DEV_PATH), load_items(TEST_PATH)
+    engine, baseline = FAQEngine(), BaselineEngine()
+    print(f"Loaded {len(engine.faqs)} FAQs, {len(engine.owner)} phrasings")
+    print(f"Thresholds: high={HIGH_THRESHOLD}, low={LOW_THRESHOLD}, margin={MIN_MARGIN}")
+    engine.match("warm up")                      # first call loads NLTK data; don't time it
+
+    versions = [("v1 baseline (TF-IDF only)", baseline), ("v2 hybrid (current)", engine)]
+    if "--dev" not in sys.argv:
+        report(f"FINAL TEST SET ({len(test)} queries)", engine, test)
+        print_table("Old engine vs new engine, final test set:", versions, test)
+    report(f"Development set ({len(dev)} queries)", engine, dev)
+    print_table("Old engine vs new engine, development set:", versions, dev)
+
+    print_table("Ablation, development set (what each part contributes):", [
+        ("full engine", engine),
+        ("without spelling correction", FAQEngine(spelling=False)),
+        ("without word vectors", FAQEngine(semantics=False)),
+        ("without classifier (retrieval only)", FAQEngine(classifier_weight=0.0)),
+        ("classifier only", FAQEngine(classifier_weight=1.0)),
+        ("stemming instead of lemmatization", FAQEngine(mode="stem")),
+    ], dev)
+    tune(dev)
     edge_cases(engine)
-    compare_preprocessing(items)
-    tune(items)
 
 
 if __name__ == "__main__":
