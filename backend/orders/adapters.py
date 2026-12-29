@@ -18,7 +18,7 @@ import urllib.request
 
 from backend.orders.store import CURRENCY, OrderStore
 
-# WooCommerce status -> ShopEase status
+# WooCommerce status -> ChatEase status
 _WOO_STATUS = {
     "pending": "processing", "on-hold": "processing", "processing": "processing",
     "completed": "delivered", "cancelled": "cancelled", "refunded": "cancelled",

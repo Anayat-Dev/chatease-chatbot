@@ -1,6 +1,6 @@
 """
 backend/chatbot.py
-Conversation layer for the ShopEase FAQ bot.
+Conversation layer for the ChatEase FAQ bot.
 
 Order of checks:
   1. handover request        -> simulated ticket

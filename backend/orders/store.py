@@ -1,6 +1,6 @@
 """
 backend/orders/store.py
-The ShopEase order system: a small database of orders (SQLite locally, PostgreSQL online).
+The ChatEase order system: a small database of orders (SQLite locally, PostgreSQL online).
 
 The chatbot never touches the database directly. It talks to an "order store"
 with five methods (get, verify, cancel, update_status, list_orders), so the same
@@ -118,7 +118,7 @@ class SqlOrderStore(OrderStore):
         """Use ORDERS_DB, then data/orders.db, then /tmp (read-only hosts like Vercel)."""
         root = Path(__file__).resolve().parent.parent.parent
         candidates = [path, os.environ.get("ORDERS_DB"),
-                      root / "data" / "orders.db", Path("/tmp/shopease_orders.db")]
+                      root / "data" / "orders.db", Path("/tmp/chatease_orders.db")]
         for candidate in candidates:
             if not candidate:
                 continue

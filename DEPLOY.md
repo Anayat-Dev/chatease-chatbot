@@ -1,7 +1,7 @@
 # Publish to Vercel with a permanent database
 
 ## A. Create the free database (once)
-1. Vercel dashboard -> your project (shopease-chatbot) -> **Storage** tab -> **Create Database** -> choose **Neon (Postgres)** -> free plan -> connect it to the project (all environments).
+1. Vercel dashboard -> your project -> **Storage** tab -> **Create Database** -> choose **Neon (Postgres)** -> free plan -> connect it to the project (all environments).
    Vercel then adds `DATABASE_URL` (and `POSTGRES_URL`) to the project by itself. The app uses it automatically.
 2. Project -> **Settings -> Environment Variables** -> add `ADMIN_KEY` with a password you choose (all environments).
    Without it the /admin page stays disabled (this is a safety feature).
@@ -19,7 +19,7 @@
 ## D. Publish
 - If your project is connected to GitHub: `git add .` -> `git commit -m "Add live orders, shop and admin"` -> `git push`. Vercel deploys by itself.
 - If you used the Vercel CLI before: `vercel --prod`.
-When the deploy finishes, open `https://shopease-chatbot.vercel.app/shop`.
+When the deploy finishes, open `https://chatease-chatbot.vercel.app/shop`.
 
 ## E. Check the live site
 1. /shop -> place an order -> "Copy and open chat" -> paste -> order card appears.

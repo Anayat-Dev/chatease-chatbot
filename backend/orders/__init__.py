@@ -1,7 +1,7 @@
 """
 backend/orders
 Chooses where order data comes from, using the ORDER_BACKEND environment variable:
-  local        (default)  the built-in ShopEase order database: a SQLite file, or PostgreSQL
+  local        (default)  the built-in ChatEase order database: a SQLite file, or PostgreSQL
                           when DATABASE_URL (or POSTGRES_URL) is set
   woocommerce             a real WooCommerce shop (needs WC_URL, WC_KEY, WC_SECRET)
 """

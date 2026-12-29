@@ -1,5 +1,5 @@
 /* frontend/script.js
-   Chat UI for the ShopEase FAQ bot.
+   Chat UI for the ChatEase FAQ bot.
    The browser holds the conversation (history + last topic) and sends it
    with every request, so the backend stays stateless. */
 (() => {
@@ -7,7 +7,7 @@
 
   const MAX_HISTORY = 10;
   const MIN_TYPING_MS = 600;
-  const STORAGE_KEY = "shopease-chat-v1";
+  const STORAGE_KEY = "chatease-chat-v1";
 const AGENT_QUESTION = "Talk to an agent";  
 const WELCOME =
     "Hi! I'm the ChatEase assistant. I can help with orders, shipping, " +

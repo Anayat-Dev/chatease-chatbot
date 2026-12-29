@@ -1,7 +1,7 @@
 """
 nlp/preprocessing.py
 
-Text preprocessing for the ShopEase FAQ chatbot.
+Text preprocessing for the ChatEase FAQ chatbot.
 
 Pipeline: entity extraction -> cleaning -> tokenization
           -> stopword removal -> lemmatization / stemming

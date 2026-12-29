@@ -1,6 +1,6 @@
 """
 backend/main.py
-FastAPI app for the ShopEase chatbot (FAQ engine + live order lookups).
+FastAPI app for the ChatEase chatbot (FAQ engine + live order lookups).
 Run from the project root:  uvicorn backend.main:app --reload
 
 Admin pages are OFF unless the ADMIN_KEY environment variable is set.
@@ -25,7 +25,7 @@ from backend.storage import append_log
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 app = FastAPI(
-    title="ShopEase Chatbot",
+    title="ChatEase Chatbot",
     description="Retrieval-based FAQ bot (TF-IDF + cosine similarity) with live order "
                 "lookups. Sample data only.",
     version="0.3.0",

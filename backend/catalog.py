@@ -1,6 +1,6 @@
 """
 backend/catalog.py
-The ShopEase product list and checkout validation.
+The ChatEase product list and checkout validation.
 Prices are ALWAYS taken from this list on the server. The browser only says which
 product and how many, so nobody can change a price by editing the page.
 """
