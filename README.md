@@ -1,7 +1,7 @@
 # ChatEase
 
 **Answer your shoppers, day and night.**
-
+ 
 ChatEase is a customer support chatbot for small online stores. It answers common questions, tracks live orders and hands the conversation to a person when needed. It was built as an individual project for a Natural Language Processing course by Muhammad Anayat Ullah (Student ID 9936).
 
 - **Live app:** https://chatease-chatbot.vercel.app/
